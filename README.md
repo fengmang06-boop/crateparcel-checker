@@ -4,6 +4,8 @@ Check how much space selected rekordbox playlists need before copying local trac
 
 [Open the free checker](https://crateparcel.comet-mink-8698.chatgpt.site/check?src=github) · [Download the free checker](https://crateparcel.comet-mink-8698.chatgpt.site/free.zip?src=github) · [Drive migration notes](https://crateparcel.comet-mink-8698.chatgpt.site/guide?src=github)
 
+[Download the full free practice kit](https://github.com/fengmang06-boop/crateparcel-checker/archive/refs/heads/main.zip) · [Fix three intentional failures and check an offline move](Drive-drill/README.md)
+
 ## Try this two-drive rehearsal
 
 1. Open CrateParcel-Free.html in desktop Chrome or Edge. Choose **Try 4 practice files**. No real music needed.

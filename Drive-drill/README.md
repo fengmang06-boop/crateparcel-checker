@@ -1,0 +1,28 @@
+# Rehearse a drive move without your music
+
+[Download the checker and this drill as one ZIP](https://github.com/fengmang06-boop/crateparcel-checker/archive/refs/heads/main.zip). Extract it first. Open CrateParcel-Free.html in desktop Chrome or Edge. You can disconnect from the network. These three tiny WAV files are generated silence with different marker bytes, with no musical recording. You may use and share the drill files freely.
+
+## First try the broken collection
+
+1. Open **01-broken.xml**. Keep both playlists selected and leave the played-only filter off.
+2. Select the entire **Sources** directory. Confirm **D:/Sources/** as its original folder even on a computer with no D drive. The XML uses a fictional drive.
+3. Inspect the three problems. The red file uses a lowercase “s” in the XML. Gone.wav is absent. One playlist still points to the old location. Never guess a replacement based on name and size. The blue and red copies of Side A.wav both have 16,044 bytes but different SHA-256 values in [SHA256.txt](SHA256.txt).
+
+## Check the repaired example
+
+Open **02-ready.xml**, link **Sources** again and select both playlists. Expect **0 unresolved entries**, **3 files**, **5 references**, **49,732 bytes** and **2 files sharing a name**. You can finish here for free. For your own collection, locate missing originals in a backup, fix paths in a working copy of the library and export a fresh XML. Preserve filename case.
+
+## Offline checklist after moving a real set
+
+- [ ] Keep the original drive and a database backup intact. Use a fresh destination. Avoid simultaneous writes. Check the list of omitted tracks if you excluded anything.
+- [ ] Check each file against its original, especially equal-size tracks with the same name. Listen to both on real material. The marker bytes in this exercise are for byte comparisons only.
+- [ ] If using the full packer, inspect VERIFIED.txt and manifest.csv before moving the folder. A successful copy check covers that copy operation only.
+- [ ] Move the **whole folder** with Audio and the relative M3U8 files together. Eject the original drive safely, disconnect networking and open each playlist locally. For this example Early has red, the Unicode filename, then red again. Late has blue then red.
+- [ ] XML locations are absolute. Generate the XML using the final full directory path. If the drive letter or folder changes, regenerate using the final location. Inspect a separate test library before switching. Check the paths, cue and loop positions, BPM, track order, duplicates and missing-file count. Keep the original drive until every check passes.
+- [ ] Prepare any player USB separately in rekordbox. This drill tests file paths and bytes. It does not certify a device database or a particular rekordbox import version.
+
+## Optional purchase and recovery
+
+Only the [full offline packer](https://crateparcel.comet-mink-8698.chatgpt.site/?src=github#full) requires payment. USD 9 once, sold by MENSSKULL. Start from the store. Stripe returns you to a private download page. Keep it open and bookmark the private URL. Payment checks usually take 5–30 minutes. They depend on the seller’s computer being online. Outages can take longer. If your device goes offline, reconnect and reopen the bookmark. [Recover a download](https://crateparcel.comet-mink-8698.chatgpt.site/order) in the same browser with cookies for up to 30 days. No automatic delivery email is promised.
+
+If charged, do not pay again. After 30 minutes without access, or for refund help, contact service@mensskull.com with the purchase date and receipt number. Never post private URLs or receipts on GitHub. Do not send card details or your library.

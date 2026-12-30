@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<DJ_PLAYLISTS Version="1.0.0">
+<PRODUCT Name="CrateParcel Practice" Version="1.0" Company="CrateParcel" />
+<COLLECTION Entries="3">
+<TRACK TrackID="1" Name="Side A" Artist="Red" Kind="WAV File" Size="16044" TotalTime="1" PlayCount="3" Location="file://localhost/D:/Sources/Red/Side%20A.wav">
+<TEMPO Inizio="0.000" Bpm="120.00" Metro="4/4" Battito="1" />
+<POSITION_MARK Name="Open" Type="0" Start="0.100" Num="0" />
+</TRACK>
+<TRACK TrackID="2" Name="夜色" Size="17644" PlayCount="0" Location="file://localhost/D:/Sources/Red/%E5%A4%9C%E8%89%B2.wav" />
+<TRACK TrackID="3" Name="Side A" Artist="Blue" Size="16044" PlayCount="1" Location="file://localhost/D:/Sources/Blue/Side%20A.wav">
+<POSITION_MARK Name="Loop" Type="4" Start="0.2" End="0.5" Num="1" />
+</TRACK>
+</COLLECTION>
+<PLAYLISTS><NODE Type="0" Name="ROOT" Count="1">
+<NODE Type="0" Name="Practice" Count="2">
+<NODE Type="1" Name="Early" KeyType="0" Entries="3"><TRACK Key="1" /><TRACK Key="2" /><TRACK Key="1" /></NODE>
+<NODE Type="1" Name="Late" KeyType="1" Entries="2"><TRACK Key="file://localhost/D:/Sources/Blue/Side%20A.wav" /><TRACK Key="file://localhost/D:/Sources/Red/Side%20A.wav" /></NODE>
+</NODE></NODE></PLAYLISTS></DJ_PLAYLISTS>
