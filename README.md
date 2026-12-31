@@ -10,6 +10,8 @@ Make a portable M3U8 playlist, check how much space your tracks need or compare 
 
 ## Find moved tracks without moving them again
 
+**The folder check found everything, but Relink XML skipped tracks. Why?** [Compare both checks on the same three files](Drive-drill/README.md#when-the-folder-check-and-relink-disagree). See when to keep your existing layout, what the report contains and when a purchase would leave the problem unresolved.
+
 [Try Relink XML for free](https://crateparcel.comet-mink-8698.chatgpt.site/relink?src=github). Choose **Try sample with duplicates**. Two of four tracks qualify. Both copies of Side A.wav stay unresolved even though their sizes match. Save the JSON report to see which paths need attention.
 
 For your own files, back up the collection and export a UTF-8 rekordbox XML. Select the XML and the new parent folder in desktop Chrome or Edge. It checks the entire collection, including unlisted tracks. Search by title, artist, path or ID. Only exact filenames with known matching sizes and no duplicate names qualify. A match cannot prove it's the right recording. Keep reports private. The limits are 100 MiB of XML, 100,000 tracks and 100,000 files.
