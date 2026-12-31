@@ -8,6 +8,14 @@ Make a portable M3U8 playlist, check how much space your tracks need or compare 
 
 **Seeing “Ambiguous match” after adding a subfolder?** [Try the two folder layouts](Drive-drill/README.md#fix-an-ambiguous-match) with the offline sample. You can resolve overlapping links without renaming any audio.
 
+## Find moved tracks without moving them again
+
+[Try Relink XML for free](https://crateparcel.comet-mink-8698.chatgpt.site/relink?src=github). Choose **Try sample with duplicates**. Two of four tracks qualify. Both copies of Side A.wav stay unresolved even though their sizes match. Save the JSON report to see which paths need attention.
+
+For your own files, back up the collection and export a UTF-8 rekordbox XML. Select the XML and the new parent folder in desktop Chrome or Edge. It checks the entire collection, including unlisted tracks. Search by title, artist, path or ID. Only exact filenames with known matching sizes and no duplicate names qualify. A match cannot prove it's the right recording. Keep reports private. The limits are 100 MiB of XML, 100,000 tracks and 100,000 files.
+
+The free checker never rewrites your XML. The [full $9 app](https://crateparcel.comet-mink-8698.chatgpt.site/?src=github#full) saves a separate XML with only approved locations updated. You must enter the real folder path yourself. Unselected tracks keep their previous paths. Broken playlist references block that export. Test in a separate library before relying on the result. Neither edition edits the live database or restores missing audio.
+
 ## Take a PC playlist to a portable player
 
 [Open the free M3U tool](https://crateparcel.comet-mink-8698.chatgpt.site/m3u?src=github) · [How to copy a playlist and its music to USB](https://crateparcel.comet-mink-8698.chatgpt.site/m3u-to-usb?src=github)
