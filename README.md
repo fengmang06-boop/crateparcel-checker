@@ -6,6 +6,8 @@ Check how much space selected rekordbox playlists need before copying local trac
 
 [Download the full free practice kit](https://github.com/fengmang06-boop/crateparcel-checker/archive/refs/heads/main.zip) · [Fix three intentional failures and check an offline move](Drive-drill/README.md)
 
+**Seeing “Ambiguous match” after adding a subfolder?** [Try the two folder layouts](Drive-drill/README.md#fix-an-ambiguous-match) with the offline sample. You can resolve overlapping links without renaming any audio.
+
 ## Try this two-drive rehearsal
 
 1. Open CrateParcel-Free.html in desktop Chrome or Edge. Choose **Try 4 practice files**. No real music needed.

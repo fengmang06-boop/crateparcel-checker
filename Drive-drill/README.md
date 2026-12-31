@@ -12,6 +12,22 @@
 
 Open **02-ready.xml**, link **Sources** again and select both playlists. Expect **0 unresolved entries**, **3 files**, **5 references**, **49,732 bytes** and **2 files sharing a name**. You can finish here for free. For your own collection, locate missing originals in a backup, fix paths in a working copy of the library and export a fresh XML. Preserve filename case.
 
+## Fix an ambiguous match
+
+A common mistake is to link a whole drive and then add a subfolder of that same drive. The checker sees two possible sources for each affected track. **Unlink** removes a folder from the current check and leaves the files on disk.
+
+Try both layouts with **02-ready.xml**. Keep both playlists selected and the played-only filter off.
+
+| Action | What you should see |
+| --- | --- |
+| Link Sources to D:/Sources/ once | 0 issues |
+| Also link Red to D:/Sources/Red/ | 2 rows marked **Ambiguous match** under **Issues** |
+| Unlink just Red | 0 issues. Sources already covers Red. |
+| Unlink Sources too | 3 unlinked files |
+| Link Blue to D:/Sources/Blue/ and Red to D:/Sources/Red/ separately | 0 issues, 5 references, 49,732 bytes |
+
+Use one parent folder when the original directory tree is intact. If the folders now live on separate drives, use the last layout. For each child, choose its exact original XML folder in the dropdown. Both contain Side A.wav. A zero issue count cannot prove that you picked the right recording. Check the original drive and a few tracks by ear before copying a real set.
+
 ## Offline checklist after moving a real set
 
 - [ ] Keep the original drive and a database backup intact. Use a fresh destination. Avoid simultaneous writes. Check the list of omitted tracks if you excluded anything.
