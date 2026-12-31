@@ -3,10 +3,12 @@
 <style>*{box-sizing:border-box}body{background:#f3f5f1;color:#17251f;margin:0;font:14px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;--green:#17624b;--muted:#61716c;--edge:#dce2db;--lime:#c8ff72}button,input,select{font:inherit;color:inherit;max-width:100%;accent-color:#166748}button{cursor:pointer;border:1px solid #ccd6cf;border-radius:8px;background:white;padding:8px 14px;font-weight:600}button:hover{background:#eff6eb;border-color:#739084}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #49a995;outline-offset:2px}header{background:#13251f;color:white}nav,main{width:min(1180px,94%);margin:auto}nav,.logo,.line,.actions,.row,.local,.played,.pill,footer{display:flex;align-items:center;gap:12px}nav{height:72px}nav button{background:none;border-color:#43534d;font-size:13px;padding:6px 12px}nav button:hover{background:#29463b}.logo{font-size:22px;font-weight:730;letter-spacing:-.7px}.space{flex:1}.local,.v{color:#bccfc5;font-size:12px}.local{margin-right:10px}.local:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}.line{justify-content:space-between;flex-wrap:wrap}.hero{padding:32px 0 24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,36px);font-weight:700;letter-spacing:-1px}h2{font-size:17px}p{color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.primary{background:var(--green);color:white;border:none;padding:12px 18px}.primary:hover{background:#0d4c39}.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}.card,.summary{border-radius:17px;border:1px solid var(--edge);background:white;overflow:hidden}.pad,.summary{padding:21px 23px}.mono,.num,big{font-family:Consolas,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums}.mono{letter-spacing:.6px}.right{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}.summary{color:white;background:#17382f;border-color:#17382f}.summary small{font-size:12px;color:#d3e4da}.summary label{font-size:13px}.summary input{width:88px;color:white;background:#28483e;border:1px solid #61786e;padding:5px 8px;border-radius:6px;text-align:right}.summary input::placeholder{color:white}.stats{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:14px;align-items:end;margin:12px 0 17px}.stats div{display:grid}.stats b{font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}.stats div:first-child b{font-size:34px;color:var(--lime);letter-spacing:-1px}.bar{height:13px;background:#34534a;border-radius:3px;overflow:hidden;position:relative}.bar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(2% - 3px),#17382f calc(2% - 3px) 2%)}.bar i{display:block;height:100%;background:var(--lime)}.summary .note{color:#d3e4da;font-size:13px;margin-top:12px}.summary .warn{color:#ffce92}.bar i.over{background:#ffb571}#origin{padding:19px 23px;background:#e7ede5;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}#origin strong{display:block;font-size:16px;margin:6px 0}.link{color:var(--green);padding:3px 1px;border:none;background:none;font-size:13px}.played{padding:14px 0;font-weight:600}.played input,#lists input{width:17px;height:17px;flex-shrink:0;margin:0}input[type=search],input[type=text],select{width:100%;padding:9px 12px;border:1px solid var(--edge);border-radius:8px;background:#fafbf9}#lists{max-height:55vh;overflow:auto;margin-top:10px}#lists label{display:flex;align-items:center;gap:10px;padding:12px 8px;cursor:pointer;margin-bottom:3px;border-radius:8px}#lists label.on{background:#eff7e9}#lists label:hover{background:#e7efe3}#lists span{flex:1;overflow-wrap:anywhere}#lists small,.desc,.dim{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.pill{display:inline-flex;font-size:12px;border-radius:6px;color:#246047;background:#e3f3e6;padding:3px 8px;font-weight:600}.pill.warn,#message,.warning{color:#905015;background:#fff0da}.warning,#message{padding:12px;border-radius:8px;margin-bottom:12px}.actions{flex-wrap:wrap;margin-top:15px}.row{padding:13px 0;border-bottom:1px solid #e4eae6;overflow-wrap:anywhere}.row:last-child{border:none}.row .space{min-width:0}.row small{display:block}.row .num{font-size:12px;color:var(--muted)}#tabs{justify-content:flex-start;gap:6px;margin:15px 0 10px}#tabs button{font-size:13px;border:none;padding:6px 11px;background:#f1f4ef}#tabs button.active{background:#1e4036;color:white}#pager{margin-top:10px}.blank{padding:24px;text-align:center;color:var(--muted)}footer{padding:24px 0 42px;color:var(--muted);font-size:12px;flex-wrap:wrap}footer button{margin-left:auto}dialog{border:none;border-radius:20px;width:min(520px,94vw);color:inherit;padding:26px;overflow-wrap:anywhere}dialog::backdrop{background:#0b231c99}.close{float:right;padding:0 10px;font-size:23px}dialog h2{margin:4px 0 15px}dialog p,dialog input,dialog select{margin:10px 0}dialog li{margin-bottom:11px}progress{width:100%;accent-color:var(--green)}#folders p{font-size:13px}.stamp{display:inline-flex;vertical-align:middle;align-items:center;gap:3px;margin-right:8px}.stamp i{width:3px;background:#27735c;border-radius:2px}
 @media(max-width:880px){.grid{grid-template-columns:240px minmax(0,1fr);gap:10px}.pad,.summary,#origin{padding:16px}.stats{grid-template-columns:1fr 1fr}.row{flex-wrap:wrap}.row .space{flex-basis:65%}}
 @media(max-width:680px){.grid{display:flex;flex-direction:column}.grid>*{width:100%}.local,.v{display:none}.logo{font-size:18px;gap:6px}.logo svg{width:27px}nav{height:60px;gap:5px}nav button{font-size:12px;padding:5px 8px}.hero{padding:20px 0 15px}.hero button{width:100%}#lists{max-height:215px}.row{gap:7px}.row .space{flex-basis:75%}.stats div:first-child b{font-size:25px}.stats b{font-size:22px}.stats small{letter-spacing:0}#tabs button{padding:6px;font-size:12px}footer button{margin:0}.line{gap:7px}.pad{padding:14px}#folders button{flex-grow:1}}
+
+.hero .actions{flex-wrap:wrap}#auditChoose{margin:12px 0}#auditChoose .space,#auditResult{overflow-wrap:anywhere}#auditResult{margin:14px 0}#auditResult button{margin:6px 0}#auditResult h3{color:var(--green)}#auditResult h3.warn{color:#a4401a}#audProgress{display:block;width:100%;margin:12px 0}dialog:has(#auditResult){width:min(590px,94vw)}
 </style>
-<header><nav><span class="logo"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="0" y="0" width="36" height="36" rx="10" fill="#c8ff72"/><path d="M8 16v5m5-11v16m5-20v24m5-18v12m5-9v6" stroke="#18211e" stroke-width="3.3" stroke-linecap="round"/></svg>CrateParcel</span><span class="mono v">Free 1.0</span><span class="space"></span><span class="local" data-t="local"></span><button id="help" data-t="help"></button><button id="lang">English</button></nav></header>
+<header><nav><span class="logo"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="0" y="0" width="36" height="36" rx="10" fill="#c8ff72"/><path d="M8 16v5m5-11v16m5-20v24m5-18v12m5-9v6" stroke="#18211e" stroke-width="3.3" stroke-linecap="round"/></svg>CrateParcel</span><span class="mono v">Free 1.0 R2</span><span class="space"></span><span class="local" data-t="local"></span><button id="help" data-t="help"></button><button id="lang">English</button></nav></header>
 <main><p style="padding-top:12px"><a href="https://crateparcel.comet-mink-8698.chatgpt.site/?src=offline#full">Full offline app · $9 / 了解完整版</a></p>
-<div class="line hero"><div><h1 data-t="hero"></h1><p data-t="sub"></p></div><button class="primary" id="import" data-t="import"></button></div>
+<div class="line hero"><div><h1 data-t="hero"></h1><p data-t="sub"></p></div><div class="actions"><button id="audit" data-t="audit"></button><button class="primary" id="import" data-t="import"></button></div></div>
 <input type="file" id="xml" hidden accept=".xml"><input type="file" id="files" webkitdirectory multiple hidden>
 <div id="message" role="alert" hidden></div>
 <div class="grid">
@@ -49,6 +51,11 @@ function parse(raw){
  let tracks=[],ids=new Map(),locations=new Map(),lists=[],used=new Set(),paths=new Map();
  const add=(map,k,t)=>{if(k)map.set(k,map.has(k)?null:t)};
  let collection=direct(root,'COLLECTION')[0];
+ const checkCount=(e,k,n)=>{
+  if(e.hasAttribute(k)&&(!/^[0-9]+$/.test(e.getAttribute(k))||Number(e.getAttribute(k))!==n))throw Error('truncated');
+ };
+ checkCount(collection,'Entries',direct(collection,'TRACK').length);
+ if(direct(root,'PLAYLISTS').length>1)throw Error('xml');
  for(let node of direct(collection,'TRACK')){
   let a=k=>node.getAttribute(k)||'',u=a('Location'),path=pathOf(u),size=Number(a('Size')),id=a('TrackID');
   if(!Number.isSafeInteger(size)||size<=0)size=0;
@@ -63,9 +70,11 @@ function parse(raw){
  if(!tracks.length)throw Error('empty');
  const walk=(parent,parts,depth)=>{
   if(depth>50)throw Error('xml');
+  if(parent.tagName==='NODE')checkCount(parent,'Count',direct(parent,'NODE').length);
   for(let node of direct(parent,'NODE')){
    let name=node.getAttribute('Name')||'—',here=[...parts,name];
    if(node.getAttribute('Type')==='0'){walk(node,depth===0?[]:here,depth+1);continue}
+   checkCount(node,'Entries',direct(node,'TRACK').length);
    let by=node.getAttribute('KeyType')||'0';
    const items=direct(node,'TRACK').map(ref=>{
     let key=ref.getAttribute('Key'),t=(by==='0'?ids:by==='1'?locations:new Map()).get(key);
@@ -88,6 +97,10 @@ function candidates(lib,files){
   let n=norm(p.split('/').at(-1));
   if(!base.has(n))base.set(n,[]);base.get(n).push(p);
  }
+ const aliases=new Map();
+ for(const p of lib.paths.keys()){
+  const k=norm(p);aliases.set(k,(aliases.get(k)||0)+1);
+ }
  let guard=0;
  for(let f of files){
   let rel=f.webkitRelativePath.split('/').slice(1).join('/');
@@ -99,7 +112,7 @@ function candidates(lib,files){
    if(!canonical.endsWith(suffix))continue;
    let dir=p.split('/').slice(0,-rel.split('/').length).join('/')+'/';
    if(!options.has(dir))options.set(dir,new Map());
-   let map=options.get(dir);map.set(p,map.has(p)?null:f);
+   let map=options.get(dir);map.set(p,map.has(p)||aliases.get(canonical)>1?null:f);
   }
  }
  return [...options].sort((a,b)=>b[1].size-a[1].size);
@@ -135,7 +148,7 @@ function plan(lib,picks,played,bindings,demo=false,omit=null){
       names.set(n,(names.get(n)||0)+1);
       let size=f?.size??([...s][0]||0);
       physical.set(t.file,{f,issue,size,dest:output(t.file),n,path:t.path});
-      bytes+=size;
+      bytes+=size;if(!Number.isSafeInteger(bytes))throw Error('many');
      }
      r.rec=physical.get(t.file);r.issue=r.rec.issue;
     }
@@ -152,9 +165,182 @@ function plan(lib,picks,played,bindings,demo=false,omit=null){
 
 function practice(){start("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<DJ_PLAYLISTS Version=\"1.0.0\">\r\n<PRODUCT Name=\"CrateParcel Practice\" Version=\"1.0\" Company=\"CrateParcel\"/>\r\n<COLLECTION Entries=\"4\">\r\n<TRACK TrackID=\"1\" Name=\"Side A\" Artist=\"Red\" Kind=\"WAV File\" Size=\"16044\" TotalTime=\"1\" PlayCount=\"3\" Location=\"file://localhost/D:/Red/Side%20A.wav\">\r\n<TEMPO Inizio=\"0.000\" Bpm=\"120.00\" Metro=\"4/4\" Battito=\"1\"/>\r\n<POSITION_MARK Name=\"Open\" Type=\"0\" Start=\"0.100\" Num=\"0\"/>\r\n</TRACK>\r\n<TRACK TrackID=\"2\" Name=\"夜色\" Size=\"17644\" PlayCount=\"0\" Location=\"file://localhost/D:/Red/%E5%A4%9C%E8%89%B2.wav\"/>\r\n<TRACK TrackID=\"3\" Name=\"Side A\" Artist=\"Blue\" Size=\"16044\" PlayCount=\"1\" Location=\"file://localhost/Volumes/Blue/Side%20A.wav\">\r\n<POSITION_MARK Name=\"Loop\" Type=\"4\" Start=\"0.2\" End=\"0.5\" Num=\"1\"/>\r\n</TRACK>\r\n<TRACK TrackID=\"4\" Name=\"Unlisted\" PlayCount=\"0\" Size=\"17644\" Location=\"file://localhost/Volumes/Blue/Unlisted.wav\"/>\r\n</COLLECTION>\r\n<PLAYLISTS><NODE Type=\"0\" Name=\"ROOT\" Count=\"1\">\r\n<NODE Type=\"0\" Name=\"Practice\" Count=\"2\">\r\n<NODE Type=\"1\" Name=\"Early\" KeyType=\"0\" Entries=\"3\"><TRACK Key=\"1\"/><TRACK Key=\"2\"/><TRACK Key=\"1\"/></NODE>\r\n<NODE Type=\"1\" Name=\"Late\" KeyType=\"1\" Entries=\"2\"><TRACK Key=\"file://localhost/Volumes/Blue/Side%20A.wav\"/><TRACK Key=\"file://localhost/D:/Red/Side%20A.wav\"/></NODE>\r\n</NODE></NODE></PLAYLISTS></DJ_PLAYLISTS>\r\n","Practice.xml"); const samples=[{"folder":"Blue","name":"Side A.wav","start":"UklGRqQ+AABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YYA+AAACAA==","size":16044},{"folder":"Blue","name":"Unlisted.wav","start":"UklGRuREAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YcBEAAADAA==","size":17644},{"folder":"Red","name":"Side A.wav","start":"UklGRqQ+AABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YYA+AAAAAA==","size":16044},{"folder":"Red","name":"夜色.wav","start":"UklGRuREAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YcBEAAABAA==","size":17644}];for(const folder of ["Blue","Red"]){let files=samples.filter(x=>x.folder===folder).map(x=>{const arr=new Uint8Array(x.size);arr.set(Uint8Array.from(atob(x.start),c=>c.charCodeAt(0)));const f=new File([arr],x.name);Object.defineProperty(f,"webkitRelativePath",{value:folder+"/"+x.name});return f});const [dir,map]=candidates(lib,files).find(([d])=>d.endsWith("/"+folder+"/"));bindings.push({dir,name:folder,map})}change()}
 'use strict';
+// Read-only second pass. Paths are exact, relative to each selected root.
+const auditLabels={
+ missing:['副本缺失','Missing from copy'],extra:['仅在副本','Extra in copy'],size:['大小不同','Size differs'],
+ bytes:['内容不同','Different bytes'],read:['无法读取','Unreadable'],zero:['空文件','Empty file'],
+ list:['歌单无法解析','Unreadable playlist'],emptyList:['歌单没有曲目','Empty playlist'],
+ broken:['歌单断链','Broken playlist link'],external:['非包内相对路径','Unsupported playlist path'],
+ changed:['检查期间目录发生变化','Folder changed during check'],same:['请选择两个独立、互不嵌套的文件夹','Choose two separate folders. Neither can contain the other.'],
+ empty:['原目录没有文件，无法核对','No files in the original. Nothing to compare.'],
+ stop:['检查已取消','Check cancelled'],limit:['文件过多，请选择较小的目录','Too many files. Choose a smaller folder.'],
+ failed:['读取中断。请核实授权和硬盘连接后重试。','Read interrupted. Check access and drives, then retry.']
+};
+const auditText=k=>T(...(auditLabels[k]||auditLabels.failed));
+async function auditTree(root,check){
+ const files=new Map(),todo=[[root,'']];
+ while(todo.length){
+  const [dir,prefix]=todo.pop();
+  for await(const [name,h] of dir.entries()){
+   check();
+   const path=prefix+name;
+   if(h.kind==='directory')todo.push([h,path+'/']);
+   else{
+    if(files.size>=100000)throw Error('limit');
+    if(files.has(path)||h.kind!=='file')throw Error('failed');
+    const f=await h.getFile();
+    files.set(path,{h,size:f.size,time:f.lastModified});
+   }
+  }
+ }
+ return files;
+}
+async function firstDifference(a,b,check){
+ for(let i=0;i<a.size;i+=2097152){
+  check();
+  const end=Math.min(a.size,i+2097152);
+  const [x,y]=await Promise.all([a,b].map(async f=>new Uint8Array(await f.slice(i,end).arrayBuffer())));
+  if(x.length!==end-i||y.length!==end-i)throw Error('read');
+  for(let n=0;n<x.length;n++)if(x[n]!==y[n])return i+n;
+ }
+ return -1;
+}
+async function auditList(path,file,index,flag,check){
+ if(file.size>8*1024*1024){flag('list',path);return 0}
+ let body;
+ try{body=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())}
+ catch{flag('list',path);return 0}
+ let count=0,line=0;
+ for(const raw of body.split(/\r\n|\r|\n/)){
+  line++;check();
+  if(!raw.trim()||raw.startsWith('#'))continue;
+  count++;
+  const parts=path.split('/').slice(0,-1);
+  let invalid=/^(?:[\\/]|[a-z][\w+.-]*:)|[\x00-\x1f]/i.test(raw);
+  for(const part of raw.replace(/\\/g,'/').split('/')){
+   if(part==='.')continue;
+   if(part==='..'){if(!parts.length)invalid=true;else parts.pop()}
+   else if(!part)invalid=true;
+   else parts.push(part);
+  }
+  const target=parts.join('/');
+  if(invalid)flag('external',path,line,raw);
+  else if(!index.has(target)||target===path||/\.m3u8?$/i.test(target))flag('broken',path,line,raw);
+ }
+ if(!count)flag('emptyList',path);
+ return count;
+}
+async function auditFolders(a,b,tick=()=>{},check=()=>{}){
+ if(await a.isSameEntry(b)||await a.resolve(b)!==null||await b.resolve(a)!==null)throw Error('same');
+ const src=await auditTree(a,check),dst=await auditTree(b,check);
+ if(!src.size)throw Error('empty');
+ const issues=[],flag=(code,path,line='',target='')=>issues.push({code,path,line,target});
+ let matched=0,bytes=0,links=0,done=0;
+ const paths=new Set([...src.keys(),...dst.keys()]);
+ for(const path of paths){
+  check();tick(done++,paths.size,path);
+  const x=src.get(path),y=dst.get(path);
+  if(!x)flag('extra',path);
+  else if(!y)flag('missing',path);
+  else if(x.size!==y.size)flag('size',path,'',x.size+' → '+y.size);
+  else if(!x.size)flag('zero',path);
+  else{
+   try{
+    const [f,g]=await Promise.all([x.h.getFile(),y.h.getFile()]);
+    if(f.size!==x.size||g.size!==y.size||f.lastModified!==x.time||g.lastModified!==y.time)throw Error('changed');
+    const offset=await firstDifference(f,g,check);
+    if(offset!==-1)flag('bytes',path,'','offset '+offset);
+    else{matched++;bytes+=x.size}
+   }catch(e){if(['stop','changed'].includes(e.message))throw e;flag('read',path)}
+  }
+  if(y&&/\.m3u8$/i.test(path))links+=await auditList(path,await y.h.getFile(),dst,flag,check);
+ }
+ tick(done,paths.size,'');
+ for(const [dir,old] of [[a,src],[b,dst]]){
+  const now=await auditTree(dir,check);
+  if(old.size!==now.size)throw Error('changed');
+  for(const [k,v] of old){
+   const f=now.get(k);
+   if(!f||v.size!==f.size||v.time!==f.time||!await v.h.isSameEntry(f.h))throw Error('changed');
+  }
+ }
+ check();return {issues,matched,bytes,links,total:paths.size};
+}
+function sampleDrive(name,backup){
+ const files={'Warmup.wav':'A','Mix.wav':backup?'B':'A','Night.m3u8':'#EXTM3U\nWarmup.wav\nMix.wav\nFinale.wav\n'};
+ if(!backup)files['Finale.wav']='C';
+ const entries=Object.entries(files).map(([key,data])=>{
+  const file=new File([data],key,{lastModified:1});
+  return [key,{kind:'file',getFile:async()=>file,async isSameEntry(other){return this===other}}];
+ });
+ return {name,async isSameEntry(other){return this===other},async resolve(){return null},async *entries(){yield* entries}};
+}
+function auditDialog(){
+ const dirs=[null,null];
+ modal('<h2>'+T('复查备份','Check a backup')+'</h2><p>'+T('比较两个目录的全部可见文件。适合原样复制的曲库，或同一个 CrateParcel 包的两份副本。目录层级必须相同。','Compare two copies of the same folder or CrateParcel pack. Keep the same folder structure on both drives.')+'</p><p>'+T('只读、离线。请勿在检查期间修改文件。','Read only. Keep both drives connected and unchanged.')+'</p><div id="auditChoose"></div><button id="auditGo" class="primary" disabled>'+T('开始逐字节检查','Compare every byte')+'</button><div id="auditResult" aria-live="polite"></div><p>'+T('按精确相对路径比较文件，不含空目录。副本中的 UTF-8 M3U8 仅查包内相对路径，单个歌单上限 8 MiB。不能验证音质、设备兼容或原盘本身是否完整。','Exact relative paths, excluding empty folders. Checks local relative links in copied UTF-8 M3U8 files up to 8 MiB each. Does not test playback, device compatibility or the completeness of the original.')+'</p>');
+ const report=$('auditResult'),go=$('auditGo');
+ const demoButton=document.createElement('button');
+ demoButton.id='auditDemo';demoButton.className='link';demoButton.textContent=T('试跑示例 · 找出 3 个问题','Try sample folders · Find 3 issues');
+ $('auditChoose').before(demoButton);
+ const labels=[];
+ demoButton.onclick=()=>{
+  dirs[0]=sampleDrive('Sample A',false);dirs[0].example=true;dirs[1]=sampleDrive('Sample B',true);
+  labels.forEach((l,i)=>l.textContent=dirs[i].name);go.disabled=false;go.click();
+ };
+ if(!window.showDirectoryPicker)report.textContent=T('选择真实目录须使用桌面 Chrome 或 Edge。','Use desktop Chrome or Edge to choose real folders.');
+ for(let i=0;i<2;i++){
+  const row=document.createElement('div');row.className='row';
+  const btn=document.createElement('button'),label=document.createElement('span');label.className='space';
+  btn.id='pick'+i;btn.textContent=i?T('2 · 选择副本','2 · Copy folder'):T('1 · 选择原件','1 · Original folder');
+  labels.push(label);btn.disabled=!window.showDirectoryPicker;
+  btn.onclick=async()=>{
+   if(dirs[0]?.example){dirs.fill(null);labels.forEach(l=>l.textContent='')}
+   report.replaceChildren();dirs[i]=null;label.textContent='';go.disabled=true;
+   try{dirs[i]=await window.showDirectoryPicker({mode:'read',id:'crate'+i});label.textContent=dirs[i].name}
+   catch(e){if(e.name!=='AbortError')report.textContent=auditText('failed')}
+   go.disabled=!dirs.every(Boolean);
+  };
+  row.append(btn,label);$('auditChoose').append(row);
+ }
+ go.onclick=async()=>{
+  let cancelled=false;const example=dirs[0]?.example===true;
+  busy=true;go.disabled=true;demoButton.disabled=true;$('dialog').querySelector('form').hidden=true;
+  for(const btn of $('auditChoose').querySelectorAll('button'))btn.disabled=true;
+  report.innerHTML='<p id="audState"></p><progress id="audProgress"></progress><button id="audStop">'+T('取消','Cancel')+'</button>';
+  $('audState').textContent=T('扫描文件夹…','Reading folders…');
+  $('audStop').onclick=()=>{cancelled=true;$('audStop').disabled=true};
+  try{
+   const res=await auditFolders(...dirs,(i,n,path)=>{
+    $('audProgress').max=n;$('audProgress').value=i;
+    $('audState').textContent=i+' / '+n+'  '+(path||T('再次核实目录…','Checking for changes…'));
+   },()=>{if(cancelled)throw Error('stop')});
+   const n=res.issues.length;
+   report.innerHTML=(example?'<p><b>'+T('示例 · 非真实文件','Sample data · No drives accessed')+'</b></p>':'')+'<h3 class="'+(n?'warn':'')+'">'+(n?n+T(' 个问题',' issues found'):T('✓ 文件一致，未发现断链','✓ Files match. No broken links found.'))+'</h3><p>'+res.matched+' / '+res.total+T(' 个文件内容一致',' files match')+' · '+res.bytes.toLocaleString()+' B · '+res.links+T(' 条 M3U8 引用',' M3U8 entries')+'</p>';
+   for(const i of res.issues.slice(0,20)){
+    const row=document.createElement('p');
+    row.textContent=auditText(i.code)+' · '+i.path+(i.line?' #'+i.line:'')+(i.target?' → '+i.target:'');
+    report.append(row);
+   }
+   if(n){
+    const save=document.createElement('button');save.textContent=T('保存全部问题（本地路径）','Save all issues with local paths');
+    save.onclick=()=>download('CrateParcel-issues.json',JSON.stringify(res,null,2),'application/json');
+    report.append(save);
+   }
+   if(example){
+    const note=document.createElement('p');
+    note.textContent=T('Mix.wav 的长度相同、内容不同。副本少了 Finale.wav，导致歌单第 4 行断链。选择原件开始检查自己的备份。','Mix.wav changed without changing size. Finale.wav is missing, breaking line 4 of the playlist. Choose your original to start a real check.');
+    report.append(note);
+   }
+  }catch(e){report.textContent=T('未完成 · ','Incomplete · ')+auditText(e.message)}
+  finally{busy=false;go.disabled=false;demoButton.disabled=false;$('dialog').querySelector('form').hidden=false;for(const btn of $('auditChoose').querySelectorAll('button'))btn.disabled=!window.showDirectoryPicker}
+ };
+}
+
+'use strict';
 let en=true,trial=true,partial=false;
 const $=s=>document.getElementById(s),T=(a,b)=>en?b:a;
 const words={
+ audit:['复查备份','Check a backup'],truncated:['XML 声明的数量与实际内容不符，请重新导出。','XML counts do not match its contents. Export again.'],
  local:['全程本地处理','Local only'],help:['用法','Guide'],hero:['只带走要用的曲目','Pack just the tracks you need'],sub:['选择 rekordbox 歌单，合并多盘文件，逐字节核对副本。','Select rekordbox playlists, gather files from multiple drives and verify each copy.'],import:['＋ 导入曲库 XML','＋ Open collection XML'],playlists:['选择歌单','Playlists'],all:['全选','All'],none:['清空','None'],played:['只保留播放过的曲目','Played tracks only'],findlist:['搜索歌单','Filter playlists'],estimate:['装盘预估   /   AUDIO','PACK SIZE   /   AUDIO'],budget:['可用空间','Available'],details:['曲目检查','Track check'],report:['导出 CSV 清单','Save CSV'],search:['搜索曲名、艺人、来源路径或编号','Search track, artist, source path or ID'],foot:['仅制作文件副本，不会生成 CDJ 设备库。','File copies only. Does not create a CDJ device library.'],reset:['清除数据并恢复示例','Clear and restore demo'],
  xml:['请选择有效的 UTF-8 rekordbox 曲库 XML，最大 100 MiB，不接受 DTD。','Use a valid UTF-8 rekordbox collection XML up to 100 MiB, without DTDs.'],ids:['TrackID 重复，请重新导出曲库。','Duplicate TrackID. Export the collection again.'],empty:['曲库里没有曲目。','No tracks in this collection.'],many:['重名文件太多，请改选一个更小的文件夹。','Too many matching names. Pick a smaller folder.'],ref:['歌单引用失效','Broken reference'],format:['非本地音频或路径异常','Unsupported path or source'],missing:['未连接','Not linked'],size:['大小不符','Size changed'],unknown:['XML 缺少大小','Size unavailable'],conflict:['同一路径大小冲突','Conflicting sizes'],ambiguous:['多重匹配','Ambiguous match'],absolute:['请填写绝对路径，需以复制结果的文件夹名结尾。','Enter an absolute path ending with the new package folder name.'],verify:['逐字节核对失败','Byte check failed'],exists:['已有同名文件或目录，已停止。','A file or folder already exists. Stopped.'],stop:['已停止复制。','Copy stopped.'],incomplete:['请先解决所有待处理项。','Resolve all issues first.'],bad:['读取或写入失败，请核实权限、文件、空间和硬盘连接。','Read or write failed. Check files, permissions, free space and drives.']
 };
@@ -169,6 +355,8 @@ function gen(){
 }
 function start(xml,name,isDemo=false){
  const next=parse(xml);
+ let upper=0;
+ for(const f of next.paths.values()){upper+=[...f.sizes][0]||0;if(!Number.isSafeInteger(upper))throw Error('many')}
  lib=next;label=name;demo=isDemo;bindings=[];result=null;tab=0;page=0;partial=false;
  picks=new Set(lib.lists.map((_,i)=>i).slice(0,demo?2:undefined));
  $('played').checked=false;$('find').value=$('plist').value='';$('limit').value=demo?'0.32':'';
@@ -202,10 +390,10 @@ function summary(){
 }
 function sources(){
  let title=demo?T('正在查看示例','Sample collection'):T('连接源文件夹','Link source folders');
- let desc=demo?T('试着勾选 After hours 看容量变化。导入自己的 XML 后可添加本地文件。','Try adding After hours to see the size change. Open your own XML to link files.'):T('按 XML 原路径选择对应文件夹。只在本地读取，大小不符会停止。','Choose folders matching the original XML paths. Files stay local. Size changes block copying.');
+ let desc=demo?T('试着勾选 After hours 看容量变化。导入自己的 XML 后可添加本地文件。','Try adding After hours to see the size change. Open your own XML to link files.'):T('按 XML 原路径选择文件夹。相同路径与大小不能识别错版，请确认原盘。','Link the original folders. A matching path and size cannot identify a wrong recording.');
  $('folders').innerHTML='<h2>'+stamp+title+'</h2><p>'+desc+'</p>'+bindings.map((b,i)=>'<div class="row"><div class="space">'+esc(b.name)+' → '+esc(b.dir)+'<small>'+b.map.size+T(' 条对应路径',' mapped paths')+'</small></div><button data-del="'+i+'">'+T('移除','Unlink')+'</button></div>').join('')+'<div class="actions">'+(demo?'<button id="try">'+T('打开 XML','Open XML')+'</button>':'<button id="add">'+T('＋ 选择源文件夹','＋ Link folder')+'</button>')+'<button id="copy" class="primary">'+T('复制并核对','Copy & verify')+'</button></div>'+
  (!demo?'<p>'+(!window.showDirectoryPicker?T('复制需桌面版 Chrome 或 Edge。','Use desktop Chrome or Edge for copying.'):p.blocked?p.blocked+T(' 项待处理。请查看下方详情。',' issues to resolve below.'):T('请为清单和文件系统预留额外空间。','Allow extra space for manifests and disk overhead.'))+'</p>':'')+
- (result?'<div class="row"><div class="space"><b>✓ '+esc(result)+'</b><p>'+T('全部文件已核对。可另存新路径 XML。','All files checked. Save a repathed XML below.')+'</p></div><button id="exportXML">'+T('新路径 XML','New XML')+'</button></div>':'');
+ (result?'<div class="row"><div class="space"><b>✓ '+esc(result)+'</b><p>'+T('所选文件已核对。可另存新路径 XML。','Selected files checked. Save a repathed XML below.')+'</p></div><button id="exportXML">'+T('新路径 XML','New XML')+'</button></div>':'');
  const box=$('folders');
  if(demo){
   $('try').textContent=T('用 4 个练习文件试跑','Try 4 practice files');
@@ -216,7 +404,7 @@ function sources(){
  }
  if(!demo&&p.blocked&&p.blocked<p.rows.length)
   box.insertAdjacentHTML('beforeend','<button class="link" id="omit">'+T('仅选择已连接且通过检查的曲目','Select only tracks that passed')+'</button>');
- if(p.omitted)box.insertAdjacentHTML('afterbegin','<div class="warning">'+T('已排除 ','Excluded ')+p.omitted.rows.length+T(' 项。复制时另存 OMITTED.csv。',' entries. See OMITTED.csv after copying.')+' <button class="link" id="undo">'+T('恢复全部','Restore')+'</button></div>');
+ if(p.omitted)box.insertAdjacentHTML('afterbegin','<div class="warning">'+T('已排除 ','Excluded ')+p.omitted.rows.length+(trial?T(' 项。本次仅统计其余曲目。',' entries. Counts cover the selection only.'):T(' 项。复制时另存 OMITTED.csv。',' entries. See OMITTED.csv after copying.'))+' <button class="link" id="undo">'+T('恢复全部','Restore')+'</button></div>');
 }
 function rows(){
  let filters=[()=>true,r=>r.issue,r=>r.twin,r=>r.count>1],names=[T('全部','All'),T('待处理','Issues'),T('同名','Same name'),T('多次引用','Repeated')];
@@ -297,6 +485,7 @@ document.addEventListener('click',e=>{
  switch(b.id){
  case 'lang':en=!en;render();break;
  case 'help':guide();break;
+ case 'audit':auditDialog();break;
  case 'import':$('xml').click();break;
  case 'try':practice();break;
  case 'omit':partial=true;tab=0;page=0;result=null;render();break;
@@ -311,4 +500,5 @@ document.addEventListener('click',e=>{
  }
 });
 start(gen(),'Weekend sessions',true);
+if(location.hash==='#verify'||location.pathname==='/verify')auditDialog();
 </script></html>

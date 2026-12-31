@@ -1,12 +1,28 @@
 # CrateParcel Checker
 
-Check how much space selected rekordbox playlists need before copying local tracks to another drive. One self-contained HTML file, no install or sign-up. Works offline.
+Compare two DJ backups byte by byte, find broken M3U8 links or check how much space selected rekordbox playlists need. One self-contained HTML file, no install or sign-up. Works offline.
 
 [Open the free checker](https://crateparcel.comet-mink-8698.chatgpt.site/check?src=github) · [Download the free checker](https://crateparcel.comet-mink-8698.chatgpt.site/free.zip?src=github) · [Drive migration notes](https://crateparcel.comet-mink-8698.chatgpt.site/guide?src=github)
 
 [Download the full free practice kit](https://github.com/fengmang06-boop/crateparcel-checker/archive/refs/heads/main.zip) · [Fix three intentional failures and check an offline move](Drive-drill/README.md)
 
 **Seeing “Ambiguous match” after adding a subfolder?** [Try the two folder layouts](Drive-drill/README.md#fix-an-ambiguous-match) with the offline sample. You can resolve overlapping links without renaming any audio.
+
+## Check a second drive before a gig
+
+[Compare backups in your browser](https://crateparcel.comet-mink-8698.chatgpt.site/verify?src=github) or open the downloaded HTML and choose **Check a backup**. No XML or purchase is needed. Try the sample without granting disk access. It runs the same comparison on tiny synthetic files.
+
+| What the sample finds | Why it matters |
+| --- | --- |
+| Mix.wav has different bytes | The two versions have identical lengths. Comparing sizes would miss the change. |
+| Finale.wav is missing | A playlist alone cannot restore a recording. |
+| Night.m3u8 line 4 is broken | A playlist can match the original byte for byte and still point to missing audio. |
+
+For a real check in desktop Chrome or Edge, select two separate folders with the **same layout**. For example, compare the same exported set on two drives. Keep both drives connected and unchanged. Do not compare a reorganized pack against the pre-move library. An incomplete check needs a retry.
+
+The checker reads files locally in 2 MiB chunks for byte comparisons. It checks exact relative paths of browser-visible files, including extras, and follows no external links. Empty folders are ignored. It inspects relative paths in UTF-8 M3U8 files on the copy, up to 8 MiB per list. Absolute paths, URLs and links leaving the selected folder require review. Each folder is limited to 100,000 files. The optional JSON report contains local paths. Keep it private.
+
+Matching copies can both contain the wrong mix or a damaged recording. Keep your original, listen to the tracks and test the actual player separately. This cannot inspect a CDJ database.
 
 ## Try this two-drive rehearsal
 
