@@ -1,12 +1,25 @@
 # CrateParcel Checker
 
-Compare two DJ backups byte by byte, find broken M3U8 links or check how much space selected rekordbox playlists need. One self-contained HTML file, no install or sign-up. Works offline.
+Make a portable M3U8 playlist, check how much space your tracks need or compare two DJ backups byte by byte. One self-contained HTML file, no install or sign-up. Works offline.
 
 [Open the free checker](https://crateparcel.comet-mink-8698.chatgpt.site/check?src=github) · [Download the free checker](https://crateparcel.comet-mink-8698.chatgpt.site/free.zip?src=github) · [Drive migration notes](https://crateparcel.comet-mink-8698.chatgpt.site/guide?src=github)
 
 [Download the full free practice kit](https://github.com/fengmang06-boop/crateparcel-checker/archive/refs/heads/main.zip) · [Fix three intentional failures and check an offline move](Drive-drill/README.md)
 
 **Seeing “Ambiguous match” after adding a subfolder?** [Try the two folder layouts](Drive-drill/README.md#fix-an-ambiguous-match) with the offline sample. You can resolve overlapping links without renaming any audio.
+
+## Take a PC playlist to a portable player
+
+[Open the free M3U tool](https://crateparcel.comet-mink-8698.chatgpt.site/m3u?src=github) · [How to copy a playlist and its music to USB](https://crateparcel.comet-mink-8698.chatgpt.site/m3u-to-usb?src=github)
+
+1. Download the practice kit above, extract it and open CrateParcel-Free.html in desktop Chrome or Edge. Select **Open M3U** and **Choose playlists**.
+2. Pick both Day.m3u and Night.m3u8 inside Drive-drill/Sources. Link that same Sources folder. Confirm ./ as the playlist folder.
+3. Expect five playlist entries and three distinct recordings totaling 49,732 bytes. Side A.wav occurs in both Red and Blue. These are distinct files. Day repeats the red one on purpose.
+4. Save each **relative M3U8** to Sources next to Red and Blue. Open the result in a text editor to see the order. The exercise uses silent WAVs.
+
+For real files, open UTF-8 playlists from one folder. You can use Windows or POSIX paths, local file URIs and relative paths. For ../ entries, enter the original absolute playlist folder first. Map the correct source directory by hand. If the folder tree is different, check every file and never choose a recording based on its name alone.
+
+Free export keeps order and repeats. It saves paths only, without copying audio or retaining comments, metadata or cue points. All selected paths must resolve under one linked folder with no skipped entries. Limits are 100 playlists, 16 MiB combined and 100,000 entries. No streaming or HLS. Check your actual player before relying on a new playlist.
 
 ## Check a second drive before a gig
 
@@ -35,7 +48,7 @@ Matching copies can both contain the wrong mix or a damaged recording. Keep your
 
 Export a fresh UTF-8 rekordbox collection XML, up to 100 MiB. Choose playlists and optionally set a space budget in decimal GB. Link each folder to the corresponding original XML directory. Pay attention to case, overlapping roots and the correct drive. The browser may call directory selection an upload. The app reads the selected files locally. Check the source code or disconnect from the network before opening the downloaded HTML.
 
-No music is included. No account, background requests, streaming downloads or database writes. This does not create a player USB. Keep your database and music backups. Use normal rekordbox device export for gigs.
+Only silent test files are included. No account, background requests, streaming downloads or database writes. This does not create a player USB. Keep your database and music backups. Use normal rekordbox device export for gigs.
 
 ## Share a reproducible issue
 
@@ -43,4 +56,4 @@ Open a GitHub issue with your operating system, browser, export version, expecte
 
 ## Scope
 
-The checker is free to use. This is the complete client-side checker source in one file. For people who want verified copying, M3U8, CSV and rewritten XML, we also offer a separate [USD 9 personal download](https://crateparcel.comet-mink-8698.chatgpt.site/?src=github#full). The free checks do not require a purchase. Built with AI assistance and tested with synthetic fixtures. Independent project, unaffiliated with AlphaTheta.
+The checker is free to use. This is the complete client-side checker source in one file. For people who want verified audio copying, rebuilt playlists, a CSV inventory and rewritten XML for rekordbox XML input, we also offer a separate [USD 9 personal download](https://crateparcel.comet-mink-8698.chatgpt.site/?src=github#full). The free checks do not require a purchase. Built with AI assistance and tested with synthetic fixtures. Independent project, unaffiliated with AlphaTheta.

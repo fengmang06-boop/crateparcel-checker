@@ -5,11 +5,14 @@
 @media(max-width:680px){.grid{display:flex;flex-direction:column}.grid>*{width:100%}.local,.v{display:none}.logo{font-size:18px;gap:6px}.logo svg{width:27px}nav{height:60px;gap:5px}nav button{font-size:12px;padding:5px 8px}.hero{padding:20px 0 15px}.hero button{width:100%}#lists{max-height:215px}.row{gap:7px}.row .space{flex-basis:75%}.stats div:first-child b{font-size:25px}.stats b{font-size:22px}.stats small{letter-spacing:0}#tabs button{padding:6px;font-size:12px}footer button{margin:0}.line{gap:7px}.pad{padding:14px}#folders button{flex-grow:1}}
 
 .hero .actions{flex-wrap:wrap}#auditChoose{margin:12px 0}#auditChoose .space,#auditResult{overflow-wrap:anywhere}#auditResult{margin:14px 0}#auditResult button{margin:6px 0}#auditResult h3{color:var(--green)}#auditResult h3.warn{color:#a4401a}#audProgress{display:block;width:100%;margin:12px 0}dialog:has(#auditResult){width:min(590px,94vw)}
+
+.portable{border-top:1px solid var(--edge);margin-top:16px;padding-top:10px}.portable .actions,dialog .actions{flex-wrap:wrap}.portable select{min-width:0;max-width:100%;flex:1 1 145px}.mUpgrade{color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:3px;display:block;margin-top:14px}#mBase{display:block;width:100%}#mError{color:#9b380f}dialog:has(#mBase){width:min(540px,94vw)}dialog:has(#mBase) p,.portable p{font-size:16px}#folders .portable p{font-size:15px}.hero .actions{gap:8px}
+main a{color:#165c46;text-underline-offset:3px}.sampleKit{display:inline-block;margin-top:4px}#folders p{font-size:15px}#mSave{color:white;background:#17624b}#mSave:hover{background:#0b4836}
 </style>
-<header><nav><span class="logo"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="0" y="0" width="36" height="36" rx="10" fill="#c8ff72"/><path d="M8 16v5m5-11v16m5-20v24m5-18v12m5-9v6" stroke="#18211e" stroke-width="3.3" stroke-linecap="round"/></svg>CrateParcel</span><span class="mono v">Free 1.0 R2</span><span class="space"></span><span class="local" data-t="local"></span><button id="help" data-t="help"></button><button id="lang">English</button></nav></header>
+<header><nav><span class="logo"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="0" y="0" width="36" height="36" rx="10" fill="#c8ff72"/><path d="M8 16v5m5-11v16m5-20v24m5-18v12m5-9v6" stroke="#18211e" stroke-width="3.3" stroke-linecap="round"/></svg>CrateParcel</span><span class="mono v">Free 1.0 R3</span><span class="space"></span><span class="local" data-t="local"></span><button id="help" data-t="help"></button><button id="lang">English</button></nav></header>
 <main><p style="padding-top:12px"><a href="https://crateparcel.comet-mink-8698.chatgpt.site/?src=offline#full">Full offline app · $9 / 了解完整版</a></p>
-<div class="line hero"><div><h1 data-t="hero"></h1><p data-t="sub"></p></div><div class="actions"><button id="audit" data-t="audit"></button><button class="primary" id="import" data-t="import"></button></div></div>
-<input type="file" id="xml" hidden accept=".xml"><input type="file" id="files" webkitdirectory multiple hidden>
+<div class="line hero"><div><h1 data-t="hero"></h1><p data-t="sub"></p></div><div class="actions"><button id="mImport" data-t="mImport"></button><button id="audit" data-t="audit"></button><button class="primary" id="import" data-t="import"></button></div></div>
+<input type="file" id="mFiles" accept=".m3u,.m3u8" multiple hidden><input type="file" id="xml" hidden accept=".xml"><input type="file" id="files" webkitdirectory multiple hidden>
 <div id="message" role="alert" hidden></div>
 <div class="grid">
 <aside class="card"><div id="origin"></div><div class="pad"><div class="line"><h2 data-t="playlists"></h2><span><button id="all" class="link" data-t="all"></button> · <button id="none" class="link" data-t="none"></button></span></div>
@@ -142,6 +145,7 @@ function plan(lib,picks,played,bindings,demo=false,omit=null){
       if(s.size>1)issue='conflict';
       else if(!demo&&f===undefined)issue='missing';
       else if(!demo&&!f)issue='ambiguous';
+      else if(lib.m3u){if(!f||!f.size)issue='zero'}
       else if(!s.size)issue='unknown';
       else if(!demo&&f.size!==[...s][0])issue='size';
       let n=norm(t.path.split('/').at(-1)).toLowerCase();
@@ -163,6 +167,7 @@ function plan(lib,picks,played,bindings,demo=false,omit=null){
 }
 
 
+function practiceFiles(){return [{"folder":"Blue","name":"Side A.wav","start":"UklGRqQ+AABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YYA+AAACAA==","size":16044},{"folder":"Blue","name":"Unlisted.wav","start":"UklGRuREAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YcBEAAADAA==","size":17644},{"folder":"Red","name":"Side A.wav","start":"UklGRqQ+AABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YYA+AAAAAA==","size":16044},{"folder":"Red","name":"夜色.wav","start":"UklGRuREAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YcBEAAABAA==","size":17644}]}
 function practice(){start("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<DJ_PLAYLISTS Version=\"1.0.0\">\r\n<PRODUCT Name=\"CrateParcel Practice\" Version=\"1.0\" Company=\"CrateParcel\"/>\r\n<COLLECTION Entries=\"4\">\r\n<TRACK TrackID=\"1\" Name=\"Side A\" Artist=\"Red\" Kind=\"WAV File\" Size=\"16044\" TotalTime=\"1\" PlayCount=\"3\" Location=\"file://localhost/D:/Red/Side%20A.wav\">\r\n<TEMPO Inizio=\"0.000\" Bpm=\"120.00\" Metro=\"4/4\" Battito=\"1\"/>\r\n<POSITION_MARK Name=\"Open\" Type=\"0\" Start=\"0.100\" Num=\"0\"/>\r\n</TRACK>\r\n<TRACK TrackID=\"2\" Name=\"夜色\" Size=\"17644\" PlayCount=\"0\" Location=\"file://localhost/D:/Red/%E5%A4%9C%E8%89%B2.wav\"/>\r\n<TRACK TrackID=\"3\" Name=\"Side A\" Artist=\"Blue\" Size=\"16044\" PlayCount=\"1\" Location=\"file://localhost/Volumes/Blue/Side%20A.wav\">\r\n<POSITION_MARK Name=\"Loop\" Type=\"4\" Start=\"0.2\" End=\"0.5\" Num=\"1\"/>\r\n</TRACK>\r\n<TRACK TrackID=\"4\" Name=\"Unlisted\" PlayCount=\"0\" Size=\"17644\" Location=\"file://localhost/Volumes/Blue/Unlisted.wav\"/>\r\n</COLLECTION>\r\n<PLAYLISTS><NODE Type=\"0\" Name=\"ROOT\" Count=\"1\">\r\n<NODE Type=\"0\" Name=\"Practice\" Count=\"2\">\r\n<NODE Type=\"1\" Name=\"Early\" KeyType=\"0\" Entries=\"3\"><TRACK Key=\"1\"/><TRACK Key=\"2\"/><TRACK Key=\"1\"/></NODE>\r\n<NODE Type=\"1\" Name=\"Late\" KeyType=\"1\" Entries=\"2\"><TRACK Key=\"file://localhost/Volumes/Blue/Side%20A.wav\"/><TRACK Key=\"file://localhost/D:/Red/Side%20A.wav\"/></NODE>\r\n</NODE></NODE></PLAYLISTS></DJ_PLAYLISTS>\r\n","Practice.xml"); const samples=[{"folder":"Blue","name":"Side A.wav","start":"UklGRqQ+AABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YYA+AAACAA==","size":16044},{"folder":"Blue","name":"Unlisted.wav","start":"UklGRuREAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YcBEAAADAA==","size":17644},{"folder":"Red","name":"Side A.wav","start":"UklGRqQ+AABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YYA+AAAAAA==","size":16044},{"folder":"Red","name":"夜色.wav","start":"UklGRuREAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YcBEAAABAA==","size":17644}];for(const folder of ["Blue","Red"]){let files=samples.filter(x=>x.folder===folder).map(x=>{const arr=new Uint8Array(x.size);arr.set(Uint8Array.from(atob(x.start),c=>c.charCodeAt(0)));const f=new File([arr],x.name);Object.defineProperty(f,"webkitRelativePath",{value:folder+"/"+x.name});return f});const [dir,map]=candidates(lib,files).find(([d])=>d.endsWith("/"+folder+"/"));bindings.push({dir,name:folder,map})}change()}
 'use strict';
 // Read-only second pass. Paths are exact, relative to each selected root.
@@ -337,9 +342,153 @@ function auditDialog(){
 }
 
 'use strict';
+// Path text is never opened. The user must bind a directory of local Files.
+function playlistPath(raw,base=''){
+ if(!raw||/[\\/]\.{1,2}$/.test(raw)||raw.length>4096||/[\0-\x1f\x7f]/.test(raw)||raw.trim()!==raw)return '';
+ if(/^file:/i.test(raw))return pathOf(raw);
+ const full=/^(?:[a-z]:[\\/]|\/(?!\/))/i;
+ if(/^[\\/]{2}/.test(raw)||raw.startsWith('\\')||(!full.test(raw)&&/^[a-z][\w+.-]*:/i.test(raw)))return '';
+ let s=raw.replace(/\\/g,'/');
+ if(!full.test(s)&&base){
+  if(!full.test(base)||/^\/\//.test(base)||/[\0-\x1f]/.test(base))return '';
+  s=base.replace(/\\/g,'/').replace(/\/+$/,'')+'/'+s;
+ }
+ const root=s.match(/^(?:[a-z]:\/|\/)/i)?.[0]||'./';
+ const parts=[];
+ for(const part of s.slice(root==='./'?0:root.length).split('/')){
+  if(part==='.')continue;
+  if(part==='..'){if(!parts.length)return '';parts.pop();continue}
+  if(!part||part.includes(':'))return '';
+  parts.push(part);
+ }
+ if(!/\.(?:aiff?|wav|wave|mp3|flac|m4a|alac|aac|ogg|opus)$/i.test(parts.at(-1)||'')||parts.at(-1).startsWith('._'))return '';
+ return root+parts.join('/');
+}
+function readPlaylists(docs,base=''){
+ if(!docs.length||docs.length>100)throw Error('mlimit');
+ const tracks=[],lists=[],paths=new Map(),ids=new Map();
+ let n=0;
+ for(const {name,text} of docs){
+  if(!/\.m3u8?$/i.test(name)||text.includes('\0')||/^\s*#EXT-X-/im.test(text))throw Error('mformat');
+  const items=[];
+  let line=0;
+  for(const raw of text.replace(/^\ufeff/,'').split(/\r\n|\n|\r/)){
+   line++;
+   if(!raw.trim()||raw.startsWith('#'))continue;
+   if(++n>100000||raw.length>4096)throw Error('mlimit');
+   const path=playlistPath(raw,base);
+   let t=path?ids.get(path):null;
+   if(!t){
+    const id=String(tracks.length+1);
+    t={path,u:raw,id,name:path?path.split('/').at(-1):raw,artist:'',cues:0,plays:0,size:0,at:name+' · '+line};
+    if(path){
+     t.file={path,num:paths.size+1,sizes:new Set()};
+     paths.set(path,t.file);ids.set(path,t);
+    }
+    tracks.push(t);
+   }
+   items.push(t);
+  }
+  if(!items.length)throw Error('empty');
+  lists.push({name:name.replace(/\.m3u8?$/i,'')||'Playlist',items});
+ }
+ return {m3u:true,tracks,lists,paths,unique:new Set(paths.values())};
+}
+function relativeList(group,plan,links){
+ if(plan.blocked||plan.omitted||!group?.items.length||links.length!==1)throw Error('incomplete');
+ const lines=group.items.map(track=>{
+  const f=plan.physical.get(track.file)?.f;
+  if(!f||f!==links[0].map.get(track.path)||!f.size)throw Error('incomplete');
+  const rel=f.webkitRelativePath.split('/').slice(1).join('/');
+  if(!rel||/[\0-\x1f\\]/.test(rel)||rel.trim()!==rel||rel.split('/').some(s=>!s||s==='.'||s==='..'||s.includes(':')))throw Error('mformat');
+  return rel.startsWith('#')?'./'+rel:rel;
+ });
+ return '#EXTM3U\n'+lines.join('\n')+'\n';
+}
+function playlistDialog(){
+ const prompt=T('选择本地 M3U 或 M3U8 歌单。相对路径按歌单所在文件夹解析。多选时，请选同一文件夹内的歌单。','Choose local M3U or M3U8 files from the same folder. Relative paths start in that folder.');
+ modal('<h2>'+T('让歌单换盘也能用','Move an M3U playlist')+'</h2><p>'+prompt+'</p>'+
+ '<p>'+T('先选歌单，再连接音乐文件夹。免费保存相对路径歌单，完整版可一起复制音乐。','Open the lists, then link your music folder. Save relative playlists free. The full app also copies audio.')+'</p>'+
+ '<label for="mBase">'+T('原歌单所在目录（含 ../ 路径时填写）','Original playlist folder (needed for ../ paths)')+'</label>'+
+ '<input type="text" id="mBase" placeholder="D:/Music/Playlists" autocomplete="off" spellcheck="false">'+
+ '<div class="actions"><button class="primary" id="mOpen">'+T('选择歌单','Choose playlists')+'</button><button id="mTry">'+T('用两张示例歌单试跑','Try two sample lists')+'</button></div>'+
+ '<p id="mError" class="warn" role="alert"></p><p>'+T('只读 UTF-8 本地文件路径。总计 16 MiB，最多 100 张歌单、10 万条引用。不支持直播流、下载、曲目元数据或播放次数。','UTF-8 local paths only. Up to 100 lists, 16 MiB total and 100,000 entries. No streams, downloads, tags or play counts.')+'</p>');
+ $('mOpen').onclick=()=>$('mFiles').click();
+ $('mTry').onclick=()=>{
+  const l=readPlaylists([{name:'Day.m3u',text:'Red/Side A.wav\nRed/夜色.wav\nRed/Side A.wav'},{name:'Night.m3u8',text:'Blue/Side A.wav\nRed/Side A.wav'}]);
+  l.sample=true;
+  const files=practiceFiles().filter(x=>x.name!=='Unlisted.wav').map(x=>{
+   const arr=new Uint8Array(x.size);arr.set(Uint8Array.from(atob(x.start),c=>c.charCodeAt(0)));
+   const f=new File([arr],x.name);Object.defineProperty(f,'webkitRelativePath',{value:'Sources/'+x.folder+'/'+x.name});return f;
+  });
+  start('',T('示例 · 两张歌单','Sample · Two playlists'),false,l);
+  bindings=[{dir:'./',name:'Sources',map:candidates(lib,files).find(([dir])=>dir==='./')[1]}];
+  change();$('dialog').close();
+ };
+}
+function playlistTools(box){
+ const info=T('连接音乐文件夹。请核对原目录，没有音频大小或录音指纹可供比对。','Link your music folder. Check the original path carefully. M3U has no size or recording check.');
+ box.querySelector('p').textContent=lib.sample?T('示例使用测试文件。真实歌单需选择匹配的源目录。','Sample files only. Open your own lists to link real audio.'):info;
+ if(lib.sample){
+  $('add')?.remove();box.querySelector('[data-del]')?.remove();
+  if(trial){
+   const samples=document.createElement('a');samples.href='https://github.com/fengmang06-boop/crateparcel-checker/archive/refs/heads/main.zip';
+   samples.rel='noopener noreferrer';samples.target='_blank';samples.className='sampleKit';
+   samples.textContent=T('下载示例音频和歌单（静音 WAV）','Download the practice kit with silent WAV files');
+   box.querySelector('p').append(' ',samples);
+  }
+ }
+ if(result){
+  const r=$('exportXML');if(r){r.parentElement.querySelector('p').textContent=T('已保存相对歌单和清单。','Relative playlists and inventory saved.');r.remove()}
+ }
+ const out=document.createElement('div');out.className='portable';
+ const valid=!p.blocked&&!p.omitted&&p.groups.length&&bindings.length===1;
+ const message=document.createElement('p');
+ message.textContent=valid?T('保存到关联的根文件夹中，不会复制音频。保留顺序和重复引用。','Save in the linked root folder. Audio stays in place. Order and repeats are kept.')+' '+bindings[0].name+'/':
+ T('免费相对歌单要求所有选中条目均已连接到同一个根目录。','For a free relative playlist, link every selected entry under one music folder. No exclusions.');
+ out.append(message);
+ if(valid){
+  const row=document.createElement('div');row.className='actions';
+  const which=document.createElement('select');which.id='mWhich';which.setAttribute('aria-label',T('导出歌单','Playlist to export'));
+  for(const g of p.groups)which.add(new Option((g.i+1)+' · '+g.name+' ('+g.items.length+')',String(g.i)));
+  const save=document.createElement('button');save.id='mSave';save.textContent=T('保存相对歌单','Save relative M3U8');
+  save.onclick=()=>{
+   try{const g=p.groups.find(x=>x.i===Number(which.value));download(fmt(g.i+1)+'_'+safe(g.name)+'-relative.m3u8',relativeList(g,p,bindings),'audio/x-mpegurl;charset=utf-8')}
+   catch(e){notice(w(e.message in words?e.message:'mformat'))}
+  };
+  row.append(which,save);out.append(row);
+ }
+ if(trial){
+  const link=document.createElement('a');link.className='mUpgrade';link.href='https://crateparcel.comet-mink-8698.chatgpt.site/?src=portable#full';link.target='_blank';link.rel='noopener noreferrer';
+  link.textContent=T('要把音乐一起带走？9 美元完整版可复制、去除重复路径并逐字节检查副本。','Need the audio too? The $9 app copies each path once and verifies the bytes.');
+  out.append(link);
+ }
+ box.append(out);
+}
+function wirePlaylists(){
+ $('mFiles').onchange=async e=>{
+  const files=[...e.target.files];e.target.value='';if(!files.length)return;
+  const base=$('mBase').value.trim();
+  const err=$('mError'),buttons=[$('mTry'),$('mOpen'),$('dialog').querySelector('.close')];
+  busy=true;buttons.forEach(b=>b.disabled=true);
+  try{
+   if(files.length>100||files.reduce((a,f)=>a+f.size,0)>16777216)throw Error('mlimit');
+   if(base&&!playlistPath('test.wav',base))throw Error('mbase');
+   const docs=[];
+   for(const f of files)docs.push({name:f.name,text:new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())});
+   const l=readPlaylists(docs,base);
+   start('',files.length===1?files[0].name:files.length+T(' 张歌单',' playlists'),false,l);
+   $('dialog').close();
+  }catch(ex){err.textContent=w(ex.message in words?ex.message:'mformat')}
+  finally{busy=false;buttons.forEach(b=>b.disabled=false)}
+ };
+}
+
+'use strict';
 let en=true,trial=true,partial=false;
 const $=s=>document.getElementById(s),T=(a,b)=>en?b:a;
 const words={
+ mImport:['导入 M3U','Open M3U'],mlimit:['歌单过多或过大。','Playlist limit exceeded.'],mbase:['请填写原歌单的绝对目录，或留空。','Enter an absolute playlist folder or leave blank.'],mformat:['仅支持 UTF-8 本地音频歌单，无法读取直播流。','Use UTF-8 local audio playlists. Streaming lists are unsupported.'],zero:['空文件','Empty file'],
  audit:['复查备份','Check a backup'],truncated:['XML 声明的数量与实际内容不符，请重新导出。','XML counts do not match its contents. Export again.'],
  local:['全程本地处理','Local only'],help:['用法','Guide'],hero:['只带走要用的曲目','Pack just the tracks you need'],sub:['选择 rekordbox 歌单，合并多盘文件，逐字节核对副本。','Select rekordbox playlists, gather files from multiple drives and verify each copy.'],import:['＋ 导入曲库 XML','＋ Open collection XML'],playlists:['选择歌单','Playlists'],all:['全选','All'],none:['清空','None'],played:['只保留播放过的曲目','Played tracks only'],findlist:['搜索歌单','Filter playlists'],estimate:['装盘预估   /   AUDIO','PACK SIZE   /   AUDIO'],budget:['可用空间','Available'],details:['曲目检查','Track check'],report:['导出 CSV 清单','Save CSV'],search:['搜索曲名、艺人、来源路径或编号','Search track, artist, source path or ID'],foot:['仅制作文件副本，不会生成 CDJ 设备库。','File copies only. Does not create a CDJ device library.'],reset:['清除数据并恢复示例','Clear and restore demo'],
  xml:['请选择有效的 UTF-8 rekordbox 曲库 XML，最大 100 MiB，不接受 DTD。','Use a valid UTF-8 rekordbox collection XML up to 100 MiB, without DTDs.'],ids:['TrackID 重复，请重新导出曲库。','Duplicate TrackID. Export the collection again.'],empty:['曲库里没有曲目。','No tracks in this collection.'],many:['重名文件太多，请改选一个更小的文件夹。','Too many matching names. Pick a smaller folder.'],ref:['歌单引用失效','Broken reference'],format:['非本地音频或路径异常','Unsupported path or source'],missing:['未连接','Not linked'],size:['大小不符','Size changed'],unknown:['XML 缺少大小','Size unavailable'],conflict:['同一路径大小冲突','Conflicting sizes'],ambiguous:['多重匹配','Ambiguous match'],absolute:['请填写绝对路径，需以复制结果的文件夹名结尾。','Enter an absolute path ending with the new package folder name.'],verify:['逐字节核对失败','Byte check failed'],exists:['已有同名文件或目录，已停止。','A file or folder already exists. Stopped.'],stop:['已停止复制。','Copy stopped.'],incomplete:['请先解决所有待处理项。','Resolve all issues first.'],bad:['读取或写入失败，请核实权限、文件、空间和硬盘连接。','Read or write failed. Check files, permissions, free space and drives.']
@@ -353,8 +502,8 @@ function gen(){
  const data=[['D:/Sets','Daybreak',32,3],['D:/Sets','Relay',54,12],['D:/Sets','Echo',45,0],['/Volumes/Amber/Edits','Echo',27,8],['/Volumes/Amber/Edits','Interlude',19,2],['/Volumes/Amber/Edits','Return',36,0],['/Volumes/Slate/Cuts','Drift',41,1],['/Volumes/Slate/Cuts','Afterglow',52,3],['/Volumes/Slate/Cuts','Harbor',33,1],['D:/Sets','Polaroid',28,1]];
  return '<DJ_PLAYLISTS Version="1.0.0"><COLLECTION>'+data.map(([d,n,s,c],i)=>'<TRACK TrackID="'+i+'" Name="'+n+'" Artist="'+['Studio A','Studio B','Studio C'][i%3]+'" Location="file://localhost'+(d.startsWith('/')?'':'/')+d+'/'+n+'.wav" Size="'+s*1000000+'" PlayCount="'+c+'"><POSITION_MARK Name="Start" Type="0" Start="0.0" Num="0"/></TRACK>').join('')+'</COLLECTION><PLAYLISTS><NODE Type="0" Name="ROOT">'+[['Warm-up',[0,1,2,4]],['Main room',[1,3,6,7]],['After hours',[1,5,6,8]],['Encore',[0,7,8,9]]].map(([n,ids])=>'<NODE Name="'+n+'" Type="1" KeyType="0">'+ids.map(i=>'<TRACK Key="'+i+'"/>').join('')+'</NODE>').join('')+'</NODE></PLAYLISTS></DJ_PLAYLISTS>';
 }
-function start(xml,name,isDemo=false){
- const next=parse(xml);
+function start(xml,name,isDemo=false,loaded=null){
+ const next=loaded||parse(xml);
  let upper=0;
  for(const f of next.paths.values()){upper+=[...f.sizes][0]||0;if(!Number.isSafeInteger(upper))throw Error('many')}
  lib=next;label=name;demo=isDemo;bindings=[];result=null;tab=0;page=0;partial=false;
@@ -374,7 +523,7 @@ function drawLists(){
    count++;
    if(t.file&&!seen.has(t.file)){seen.add(t.file);if(!p.physical.has(t.file))b+=t.size}
   }
-  return '<label class="'+(picks.has(i)?'on':'')+'"><input type="checkbox" data-i="'+i+'" '+(picks.has(i)?'checked':'')+'><span>'+esc(title)+'<small>'+count+T(' 条',' entries')+(picks.has(i)?'':' · +'+unit(b))+'</small></span></label>';
+  return '<label class="'+(picks.has(i)?'on':'')+'"><input type="checkbox" data-i="'+i+'" '+(picks.has(i)?'checked':'')+'><span>'+esc(title)+'<small>'+count+T(' 条',' entries')+(picks.has(i)||lib.m3u?'':' · +'+unit(b))+'</small></span></label>';
  }).join('')||'<p>—</p>';$('lists').scrollTop=top;
 }
 function cap(){
@@ -385,11 +534,14 @@ function cap(){
 function summary(){
  let lim=cap(),pct=lim>0?p.bytes/lim*100:0,over=lim===-1||pct>100;
  let rem=lim<0?T('请输入有效容量','Invalid capacity'):lim===0?T('可选填容量上限','Set an optional limit'):T(pct>100?'超出 ':'剩余 ',pct>100?'Over by ':'Free ')+unit(Math.abs(lim-p.bytes));
- $('totals').innerHTML='<div class="stats">'+[[unit(p.bytes),T('音频占用','Audio size')],[p.physical.size,T('独立路径','Unique paths')],[p.references,T('歌单条目','Entries')],[p.cues,T('标记点','Cue marks')]].map(([x,k])=>'<div><b>'+x+'</b><small>'+k+'</small></div>').join('')+'</div><div class="bar"><i class="'+(over?'over':'')+'" style="width:'+Math.min(100,pct)+'%"></i></div><div class="line note"><span class="'+(over?'warn':'')+'">'+rem+'</span><span>'+T('重复引用节省 ','Shared tracks save ')+unit(p.repeated)+'</span></div>'+(p.blocked?'<small class="warn">'+T('待处理曲目按已知大小估算，实际占用可能不同。','Issues present. Known sizes only.')+'</small>':'');
+ $('totals').innerHTML='<div class="stats">'+[[lib.m3u&&p.blocked&&!p.bytes?'—':unit(p.bytes),lib.m3u&&p.blocked?T('已连接大小','Linked size'):T('音频占用','Audio size')],[p.physical.size,T('独立路径','Unique paths')],[p.references,T('歌单条目','Entries')],lib.m3u?[p.blocked,T('待处理','Issues')]:[p.cues,T('标记点','Cue marks')]].map(([x,k])=>'<div><b>'+x+'</b><small>'+k+'</small></div>').join('')+'</div><div class="bar"><i class="'+(over?'over':'')+'" style="width:'+Math.min(100,pct)+'%"></i></div><div class="line note"><span class="'+(over?'warn':'')+'">'+rem+'</span><span>'+T('重复引用节省 ','Shared tracks save ')+unit(p.repeated)+'</span></div>'+(p.blocked?'<small class="warn">'+T('待处理曲目按已知大小估算，实际占用可能不同。','Issues present. Known sizes only.')+'</small>':'');
+ if(lib.m3u&&p.blocked){
+  $('totals').querySelector('.note').textContent=T('仍有未解决路径，容量未确认','Resolve paths before checking capacity.');
+ }
  let go=$('copy');if(go)go.disabled=trial||demo||!!p.blocked||!p.rows.length||over||!window.showDirectoryPicker;
 }
 function sources(){
- let title=demo?T('正在查看示例','Sample collection'):T('连接源文件夹','Link source folders');
+ let title=lib.m3u&&lib.sample?T('练习文件','Practice folder'):demo?T('正在查看示例','Sample collection'):T('连接源文件夹','Link source folders');
  let desc=demo?T('试着勾选 After hours 看容量变化。导入自己的 XML 后可添加本地文件。','Try adding After hours to see the size change. Open your own XML to link files.'):T('按 XML 原路径选择文件夹。相同路径与大小不能识别错版，请确认原盘。','Link the original folders. A matching path and size cannot identify a wrong recording.');
  $('folders').innerHTML='<h2>'+stamp+title+'</h2><p>'+desc+'</p>'+bindings.map((b,i)=>'<div class="row"><div class="space">'+esc(b.name)+' → '+esc(b.dir)+'<small>'+b.map.size+T(' 条对应路径',' mapped paths')+'</small></div><button data-del="'+i+'">'+T('移除','Unlink')+'</button></div>').join('')+'<div class="actions">'+(demo?'<button id="try">'+T('打开 XML','Open XML')+'</button>':'<button id="add">'+T('＋ 选择源文件夹','＋ Link folder')+'</button>')+'<button id="copy" class="primary">'+T('复制并核对','Copy & verify')+'</button></div>'+
  (!demo?'<p>'+(!window.showDirectoryPicker?T('复制需桌面版 Chrome 或 Edge。','Use desktop Chrome or Edge for copying.'):p.blocked?p.blocked+T(' 项待处理。请查看下方详情。',' issues to resolve below.'):T('请为清单和文件系统预留额外空间。','Allow extra space for manifests and disk overhead.'))+'</p>':'')+
@@ -400,8 +552,9 @@ function sources(){
   $('copy').remove();
  }else if(trial){
   $('copy').remove();
-  box.insertAdjacentHTML('beforeend','<p>'+T('免费检查版可查看问题和估算容量。完整版支持复制、逐字节复核和导出。','Free check includes planning and issue review. The full edition adds copying, byte verification and export.')+'</p>');
+  if(!lib.m3u)box.insertAdjacentHTML('beforeend','<p>'+T('免费检查版可查看问题和估算容量。完整版支持复制、逐字节复核和导出。','Free check includes planning and issue review. The full edition adds copying, byte verification and export.')+'</p>');
  }
+ if(lib.m3u)playlistTools(box);
  if(!demo&&p.blocked&&p.blocked<p.rows.length)
   box.insertAdjacentHTML('beforeend','<button class="link" id="omit">'+T('仅选择已连接且通过检查的曲目','Select only tracks that passed')+'</button>');
  if(p.omitted)box.insertAdjacentHTML('afterbegin','<div class="warning">'+T('已排除 ','Excluded ')+p.omitted.rows.length+(trial?T(' 项。本次仅统计其余曲目。',' entries. Counts cover the selection only.'):T(' 项。复制时另存 OMITTED.csv。',' entries. See OMITTED.csv after copying.'))+' <button class="link" id="undo">'+T('恢复全部','Restore')+'</button></div>');
@@ -413,7 +566,7 @@ function rows(){
  page=Math.min(page,Math.max(0,Math.ceil(visible.length/30)-1));
  $('rows').innerHTML=visible.slice(page*30,page*30+30).map(r=>{
   let {t,issue,twin,rec}=r;
-  return '<div class="row"><div class="space"><strong>'+esc(t.name)+'</strong> <span class="dim" style="display:inline">'+esc(t.artist)+'</span><small class="desc">'+esc(t.path||t.u||t.id)+'</small><small class="desc">'+(rec?'→ '+esc(rec.dest)+' · ':'')+r.count+T(' 次引用',' refs')+' · '+t.plays+T(' 次播放',' plays')+'</small></div><span class="num">'+(rec?unit(rec.size):'—')+'</span><span class="pill '+(issue?'warn':'')+'">'+(issue?w(issue):twin?T('同名分开','Kept apart'):demo?T('模拟','Demo'):T('已连接','Linked'))+'</span></div>';
+  return '<div class="row"><div class="space"><strong>'+esc(t.name)+'</strong> <span class="dim" style="display:inline">'+esc(t.artist)+'</span><small class="desc">'+(lib.m3u?esc(t.at)+' · ':'')+esc(t.path||t.u||t.id)+'</small><small class="desc">'+(rec&&!(lib.m3u&&trial)?'→ '+esc(rec.dest)+' · ':'')+r.count+T(' 次引用',' refs')+' · '+(lib.m3u?'M3U':t.plays+T(' 次播放',' plays'))+'</small></div><span class="num">'+(rec&&(!lib.m3u||rec.f)?unit(rec.size):'—')+'</span><span class="pill '+(issue?'warn':'')+'">'+(issue?w(issue):twin?T('同名分开','Kept apart'):demo?T('模拟','Demo'):T('已连接','Linked'))+'</span></div>';
  }).join('')||'<div class="blank">'+T('没有符合条件的记录','No matching tracks')+'</div>';
  $('pager').innerHTML=visible.length<=30?'':'<button id="prev" '+(page?'':'disabled')+'>←</button>'+(page+1)+' / '+Math.ceil(visible.length/30)+'<button id="next" '+((page+1)*30>=visible.length?'disabled':'')+'>→</button>';
  $('report').disabled=!p.rows.length; $('report').hidden=trial;
@@ -421,7 +574,14 @@ function rows(){
 function render(){
  document.documentElement.lang=en?'en':'zh-CN';$('lang').textContent=en?'中文':'English';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=w(e.dataset.t));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=w(e.dataset.ph));
- $('origin').innerHTML='<span class="pill">'+(demo?T('示例数据','DEMO'):'XML')+'</span><strong>'+esc(label)+'</strong>'+lib.tracks.length+T(' 首曲目 · ',' tracks · ')+lib.lists.length+T(' 组',' groups');
+ $('played').closest('label').style.display=lib.m3u?'none':'';
+ $('mImport').classList.toggle('primary',!!lib.m3u);
+ $('import').classList.toggle('primary',!lib.m3u);
+ if(lib.m3u){
+  document.querySelector('[data-t="hero"]').textContent=T('带走歌单里的音乐','Take your playlist with you');
+  document.querySelector('[data-t="sub"]').textContent=T('保留曲序和重复引用。连接文件夹后可免费导出相对路径歌单。','Keep the original order and repeats. Link a folder to save a relative playlist free.');
+ }
+ $('origin').innerHTML='<span class="pill">'+(demo?T('示例数据','DEMO'):lib.m3u?'M3U':'XML')+'</span><strong>'+esc(label)+'</strong>'+lib.tracks.length+T(' 首曲目 · ',' tracks · ')+lib.lists.length+T(' 组',' groups');
  p=plan(lib,picks,$('played').checked,bindings,demo);
  if(partial&&p.blocked){
   const rejected=p.rows.filter(r=>r.issue);
@@ -436,6 +596,8 @@ function download(name,data,type){
 }
 
 function guide(){
+ if(lib.m3u){modal('<h2>'+T('歌单迁移','Moving a playlist')+'</h2><p>'+T('在同一目录中选取 UTF-8 歌单。如果有 ../，请填写原歌单所在目录。选择包含音乐的根文件夹并核对对应路径，./ 代表歌单所在目录。','Choose UTF-8 playlists from one folder. Enter its original absolute path for ../ references. Link the folder containing the music and confirm its matching path. ./ means the playlist folder.')+'</p><p>'+T('相对歌单下载后放在选中目录的顶层。仅包含音频路径，不复制音乐，不保留注释、播放次数、标记或元数据。完整版可将多盘文件归集、校验并重建歌单。','Place the saved playlist in the linked folder itself. It contains paths only, without audio, comments, ratings or cue data. The full app can copy and verify music from multiple folders and rebuild the lists.')+'</p>');return}
+
  let steps=en?[
  'In rekordbox, export your collection as XML. Open that file here. Keep a full separate backup of the original database and audio.',
  'Select playlists or Unlisted tracks. Played only requires PlayCount above 0. Identical source paths share a copy, different paths keep separate files. A blank space limit disables the estimate check. 1 GB = 1 billion bytes.',
@@ -464,8 +626,8 @@ $('files').onchange=e=>{
  let files=[...e.target.files];e.target.value='';if(!files.length)return;
  try{
   let name=files[0].webkitRelativePath.split('/')[0],opts=candidates(lib,files);
-  if(!opts.length){modal('<p>'+T('没有找到对应路径。请改选包含 XML 中音频的文件夹，核对大小写和子目录层级。','No matching paths. Check case and folder structure, then choose a folder containing the audio.')+'</p>');return}
-  modal('<h2>'+T('核对原目录','Confirm original folder')+'</h2><p>'+T('本地文件夹','Local folder')+' · <b>'+esc(name)+'</b></p><label>'+T('它对应 XML 里的哪个目录？','Which XML folder does it represent?')+'<select id="which">'+(opts.length>1?'<option value="">'+T('请选择','Choose')+'</option>':'')+opts.map(([dir,map],i)=>'<option value="'+i+'">'+esc(dir)+' · '+map.size+'</option>').join('')+'</select></label><p>'+T('请确认硬盘和文件夹。仅凭相同路径和大小无法识别不同录音。','Check the drive and folder. Path and size cannot distinguish different recordings of equal size.')+'</p><button id="bind" class="primary" '+(opts.length>1?'disabled':'')+'>'+T('确认对应关系','Link this folder')+'</button>');
+  if(!opts.length){modal('<p>'+T('没有找到对应路径。请改选包含音频的文件夹，核对大小写和子目录层级。','No matching paths. Check case and folder structure, then choose a folder containing the audio.')+'</p>');return}
+  modal('<h2>'+T('核对原目录','Confirm original folder')+'</h2><p>'+T('本地文件夹','Local folder')+' · <b>'+esc(name)+'</b></p><label>'+T('它对应哪个原始目录？','Which original folder does it represent?')+'<select id="which">'+(opts.length>1?'<option value="">'+T('请选择','Choose')+'</option>':'')+opts.map(([dir,map],i)=>'<option value="'+i+'">'+esc(dir)+' · '+map.size+'</option>').join('')+'</select></label><p>'+(lib.m3u?T('请核对原目录和录音，歌单只提供路径。./ 表示歌单所在目录。','Check the drive and recording. Only paths are matched. ./ means the playlist folder.'):T('请确认硬盘和文件夹。仅凭相同路径和大小无法识别不同录音。','Check the drive and folder. Path and size cannot distinguish different recordings of equal size.'))+'</p><button id="bind" class="primary" '+(opts.length>1?'disabled':'')+'>'+T('确认对应关系','Link this folder')+'</button>');
   $('which').onchange=()=>$('bind').disabled=$('which').value==='';
   $('bind').onclick=()=>{
    let [dir,map]=opts[Number($('which').value)];
@@ -485,6 +647,7 @@ document.addEventListener('click',e=>{
  switch(b.id){
  case 'lang':en=!en;render();break;
  case 'help':guide();break;
+ case 'mImport':playlistDialog();break;
  case 'audit':auditDialog();break;
  case 'import':$('xml').click();break;
  case 'try':practice();break;
@@ -501,4 +664,7 @@ document.addEventListener('click',e=>{
 });
 start(gen(),'Weekend sessions',true);
 if(location.hash==='#verify'||location.pathname==='/verify')auditDialog();
+
+wirePlaylists();
+if(location.hash==='#m3u'||location.pathname==='/m3u')playlistDialog();
 </script></html>
