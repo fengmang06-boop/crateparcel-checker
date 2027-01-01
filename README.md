@@ -6,6 +6,8 @@ Make a portable M3U8 playlist, check how much space your tracks need or compare 
 
 [Download the full free practice kit](https://github.com/fengmang06-boop/crateparcel-checker/archive/refs/heads/main.zip) · [Fix three intentional failures and check an offline move](Drive-drill/README.md)
 
+**Both drives show five files and the same total size. Can you trust the copy?** [Compare two practice folders offline](Drive-drill/README.md#spot-a-bad-backup). Find a wrong recording and a case mismatch, then check a fresh copy. No music library or purchase required.
+
 **Seeing “Ambiguous match” after adding a subfolder?** [Try the two folder layouts](Drive-drill/README.md#fix-an-ambiguous-match) with the offline sample. You can resolve overlapping links without renaming any audio.
 
 ## Find moved tracks without moving them again

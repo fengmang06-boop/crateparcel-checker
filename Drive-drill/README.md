@@ -2,6 +2,26 @@
 
 [Download the checker and this drill as one ZIP](https://github.com/fengmang06-boop/crateparcel-checker/archive/refs/heads/main.zip). Extract it first. Open CrateParcel-Free.html in desktop Chrome or Edge. You can disconnect from the network. These three tiny WAV files are generated silence with different marker bytes, with no musical recording. You may use and share the drill files freely.
 
+## Spot a bad backup
+
+Both **Sources** and **Faulty-copy** have five files with identical file sizes. Imagine you need to unplug your original drive before a set. Can the second folder replace it?
+
+1. Extract the ZIP into a fresh folder. Open the included HTML and choose **Check a backup**. You can also [open the free backup checker](https://crateparcel.comet-mink-8698.chatgpt.site/verify?src=github). Skip the built-in sample, which uses different files.
+2. For **Original folder** choose **Sources**. For **Copy folder** choose **Faulty-copy**. Both are inside Drive-drill. Choose **Compare every byte**. Leave the folders untouched while it runs.
+3. Expect **4 issues**, **3 / 6 files match** and **2 M3U8 entries**. Choose **Save all issues with local paths** and open the JSON in a text editor. Save it outside both folders. Keep your own reports private.
+
+| What the checker shows | What happened |
+| --- | --- |
+| Different bytes in `Red/Side A.wav` at offset 44 | The blue file was copied into the red folder under the same name. Both are 16,044 bytes. Renaming the file cannot repair the contents. |
+| Missing `Blue/Side A.wav` and extra `blue/Side A.wav` | One folder changed case. The checker counts the two spellings as separate paths, giving six paths across five files per folder. |
+| Broken playlist link in `Night.m3u8` at line 2 | The playlist still asks for uppercase `Blue`. It may work on a case-insensitive drive and fail elsewhere. The playlist itself is unchanged. |
+
+**Recheck safely.** Keep the faulty example intact. Copy the entire **Sources** folder into a new empty location outside both folders. Select that new copy of Sources as **Copy folder**. Compare again. Expect **5 / 5 files match**, two M3U8 entries and no broken links. If you see an extra file, inspect its path before doing anything. Never delete or overwrite your only backup.
+
+Only Night.m3u8 gets a link check here. Day.m3u is compared as a file. Two identical folders can share the same faulty original. For a real move, keep your source until you have listened to the intended tracks and tested the destination player offline.
+
+We made this free exercise with AI assistance. The optional USD 9 personal packer is unnecessary for these checks.
+
 ## First try the broken collection
 
 1. Open **01-broken.xml**. Keep both playlists selected and leave the played-only filter off.
@@ -51,6 +71,6 @@ Use one parent folder when the original directory tree is intact. If the folders
 
 ## Optional purchase and recovery
 
-Only the [full offline packer](https://crateparcel.comet-mink-8698.chatgpt.site/?src=github#full) requires payment. USD 9 once, sold by MENSSKULL. Start from the store. Stripe returns you to a private download page. Keep it open and bookmark the private URL. Payment checks usually take 5–30 minutes. They depend on the seller’s computer being online. Outages can take longer. If your device goes offline, reconnect and reopen the bookmark. [Recover a download](https://crateparcel.comet-mink-8698.chatgpt.site/order) in the same browser with cookies for up to 30 days. No automatic delivery email is promised.
+Only the [full offline packer](https://crateparcel.comet-mink-8698.chatgpt.site/?src=github#full) requires payment. USD 9 once, sold by MENSSKULL. Start from the store. Stripe returns you to a private download page. Keep it open and bookmark the private URL. The store checks signed payment notifications automatically. If a notification is delayed, the backup check runs about every 20 minutes while the seller’s computer is online. Outages can take longer. If your device goes offline, reconnect and reopen the bookmark. [Recover a download](https://crateparcel.comet-mink-8698.chatgpt.site/order) in the same browser with cookies for up to 30 days. No automatic delivery email is promised.
 
 If charged, do not pay again. After 30 minutes without access, or for refund help, contact service@mensskull.com with the purchase date and receipt number. Never post private URLs or receipts on GitHub. Do not send card details or your library.
